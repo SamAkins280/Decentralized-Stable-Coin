@@ -5,7 +5,6 @@ import {Script} from "forge-std/Script.sol";
 import {MockV3Aggregator} from "../test/mocks/MockV3Aggregator.sol";
 import {ERC20Mock} from "@openzeppelin/contracts/mocks/token/ERC20Mock.sol";
 
-
 contract HelperConfig is Script {
     struct NetworkConfig {
         address wethUsdPriceFeed;
@@ -30,7 +29,7 @@ contract HelperConfig is Script {
     }
 
     function getSepoliaEthConfig() public view returns (NetworkConfig memory) {
-        return NetworkConfig ({
+        return NetworkConfig({
             wethUsdPriceFeed: 0x694AA1769357215DE4FAC081bf1f309aDC325306,
             wbtcUsdPriceFeed: 0x1b44F3514812d835EB1BDB0acB33d3fA3351Ee43,
             weth: 0xdd13E55209Fd76AfE204dBda4007C227904f0a81,
@@ -54,7 +53,7 @@ contract HelperConfig is Script {
         wbtcMock.mint(msg.sender, 1000e18);
         vm.stopBroadcast();
 
-        return NetworkConfig ({
+        return NetworkConfig({
             wethUsdPriceFeed: address(wethUsdPriceFeed),
             wbtcUsdPriceFeed: address(wbtcUsdPriceFeed),
             weth: address(wethMock),
@@ -62,5 +61,4 @@ contract HelperConfig is Script {
             deployerKey: DEFAULT_ANVIL_KEY
         });
     }
-
 }

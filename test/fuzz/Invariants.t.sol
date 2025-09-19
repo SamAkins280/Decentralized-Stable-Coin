@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-// Have our invariant aka properties 
+// Have our invariant aka properties
 
 // What are our invariants? i.e the properties of our system that should always hold true
 // 1. The total supply of DSC should be less than the total value of collateral in the system
@@ -18,7 +18,6 @@ import {HelperConfig} from "../../script/HelperConfig.s.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import {Handler} from "./Handler.t.sol";
 
-
 contract Invariants is StdInvariant, Test {
     DeployDSC deployer;
     DSCEngine dsce;
@@ -27,7 +26,6 @@ contract Invariants is StdInvariant, Test {
     address weth;
     address wbtc;
     Handler handler;
-
 
     function setUp() external {
         deployer = new DeployDSC();
@@ -63,5 +61,4 @@ contract Invariants is StdInvariant, Test {
         dsce.getCollateralBalanceOfUser(address(1), weth);
         dsce.getCollateralTokens();
     }
-    
 }

@@ -11,14 +11,12 @@ import {DecentralizedStableCoin} from "../../src/DecentralizedStableCoin.sol";
 import {ERC20Mock} from "@openzeppelin/contracts/mocks/token/ERC20Mock.sol";
 import {MockV3Aggregator} from "../mocks/MockV3Aggregator.sol";
 
-
 contract Handler is StdInvariant, Test {
     DSCEngine dsce;
     DecentralizedStableCoin dsc;
 
     ERC20Mock weth;
     ERC20Mock wbtc;
-
 
     uint256 MAX_DEPOSIT_SIZE = type(uint96).max;
     uint256 public timesMintIsCalled;
@@ -34,10 +32,10 @@ contract Handler is StdInvariant, Test {
         address[] memory collateralToken = dsce.getCollateralTokens();
         weth = ERC20Mock(collateralToken[0]);
         wbtc = ERC20Mock(collateralToken[1]);
-        
+
         ethUsdPriceFeed = MockV3Aggregator(dsce.getCollateralTokenPriceFeed(address(weth)));
     }
-    
+
     function MinstDsc(uint256 amount, uint256 addressSeed) public {
         if (usersWithCollateralDeposited.length == 0) {
             return;
@@ -49,7 +47,7 @@ contract Handler is StdInvariant, Test {
             return;
         }
         amount = bound(amount, 0, uint256(maxDscToMint));
-        
+
         if (amount == 0) {
             return;
         }
@@ -57,7 +55,6 @@ contract Handler is StdInvariant, Test {
         vm.startPrank(sender);
         dsce.mintDsc(amount);
         vm.stopPrank();
-    
     }
 
     // Invariant to never call redeemCollateral unless there is collateral to redeem
@@ -82,7 +79,7 @@ contract Handler is StdInvariant, Test {
         // if (maxCollateralToRedeem == 0) {
         //  return; // user has no collateral of this type
         // }
-       
+
         amountCollateral = bound(amountCollateral, 0, maxCollateralToRedeem);
         if (amountCollateral == 0) {
             return;
@@ -99,8 +96,9 @@ contract Handler is StdInvariant, Test {
 
     // Helper Function
     function _getCollateralFromSeed(uint256 collateralSeed) private view returns (ERC20Mock) {
-        if (collateralSeed % 2 ==0) {
+        if (collateralSeed % 2 == 0) {
             return weth;
-        } return wbtc;
+        }
+        return wbtc;
     }
 }

@@ -26,15 +26,14 @@ contract DSCEngineTest is Test {
     function setUp() public {
         deployer = new DeployDSC();
         (dsc, dscEngine, config) = deployer.run();
-        (ethUsdPriceFeed, btcUsdPriceFeed, weth, wbtc, ) = config.activeNetworkConfig();
+        (ethUsdPriceFeed, btcUsdPriceFeed, weth, wbtc,) = config.activeNetworkConfig();
 
         ERC20Mock(weth).mint(USER, STARTING_ERC20_BALANCE);
     }
 
-
-/*//////////////////////////////////////////////////////////////
+    /*//////////////////////////////////////////////////////////////
                 CONSTRUCTOR TESTS
-//////////////////////////////////////////////////////////////*/
+    //////////////////////////////////////////////////////////////*/
     address[] public tokenAddresses;
     address[] public priceFeedAddresses;
 
@@ -45,12 +44,11 @@ contract DSCEngineTest is Test {
 
         vm.expectRevert(DSCEngine.DSCEngine__TokenAddressesAndPriceFeedAddressesMustBeSameLength.selector);
         new DSCEngine(tokenAddresses, priceFeedAddresses, address(dsc));
-
     }
 
-/*//////////////////////////////////////////////////////////////
+    /*//////////////////////////////////////////////////////////////
                    PRICE FEED TESTS
-//////////////////////////////////////////////////////////////*/
+    //////////////////////////////////////////////////////////////*/
     function testGetUsdValue() public view {
         uint256 ethAmount = 15e18;
         // 15e18 * 2000/ETH = 30,000e18;
@@ -67,10 +65,9 @@ contract DSCEngineTest is Test {
         assertEq(expectedWeth, actualWeth);
     }
 
-
-/*//////////////////////////////////////////////////////////////
+    /*//////////////////////////////////////////////////////////////
                 DEPOSIT COLLATERAL TESTS
-//////////////////////////////////////////////////////////////*/
+    //////////////////////////////////////////////////////////////*/
 
     function testRevertIfCollateralZero() public {
         vm.startPrank(USER);
@@ -97,8 +94,9 @@ contract DSCEngineTest is Test {
         vm.stopPrank();
         _;
     }
-      // Deposit collateral function test
-    function testCanDepositCollateralAndGetAccountInfo() public depositedCollateral{
+    // Deposit collateral function test
+
+    function testCanDepositCollateralAndGetAccountInfo() public depositedCollateral {
         (uint256 totalDscMinted, uint256 collateralValueInUsd) = dscEngine.getAccountInformation(USER);
 
         uint256 expectedTotalDscMinted = 0;
@@ -106,7 +104,5 @@ contract DSCEngineTest is Test {
         assertEq(totalDscMinted, expectedTotalDscMinted);
         // 10 ETH * $2000 = $20,000
         assertEq(AMOUNT_COLLATERAL, expectedDepositAmount);
-    }  
-
-    
+    }
 }

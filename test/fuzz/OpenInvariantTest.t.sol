@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-// Have our invariant aka properties 
+// Have our invariant aka properties
 
 // What are our invariants? i.e the properties of our system that should always hold true
 // 1. The total supply of DSC should be less than the total value of collateral in the system
@@ -17,7 +17,6 @@ pragma solidity ^0.8.18;
 // import {HelperConfig} from "../../script/HelperConfig.s.sol";
 // import {IERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 
-
 // contract OpenInvariantTest is StdInvariant, Test {
 //     DeployDSC deployer;
 //     DSCEngine dsce;
@@ -25,7 +24,6 @@ pragma solidity ^0.8.18;
 //     HelperConfig config;
 //     address weth;
 //     address wbtc;
-
 
 //     function setUp() external {
 //         deployer = new DeployDSC();
@@ -47,8 +45,5 @@ pragma solidity ^0.8.18;
 
 //         assert(wethValue + wbtcValue >= totalSupply);
 //     }
-    
-
-
 
 // }
